@@ -30,9 +30,9 @@
     "jpeg-js": "^0.4.4"
   },
   "devDependencies": {
-    "lil-gui": "^0.20.0",
-    "three": "^0.182.0",
-    "vite": "^8.3.5"
+    "lil-gui": "^0.21.0",
+    "three": "^0.187.0",
+    "vite": "^8.4.1"
   },
   "repository": {
     "type": "git",
