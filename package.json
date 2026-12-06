@@ -15,12 +15,14 @@
     "LICENSE"
   ],
   "bin": {
-    "cloud-dots-bake": "cli/bake.mjs"
+    "cloud-dots-bake": "cli/bake.mjs",
+    "cloud-dots-pack": "cli/pack.mjs"
   },
   "scripts": {
     "dev": "vite example",
     "dev:site": "vite site",
-    "demo-asset": "node scripts/make-demo-asset.mjs"
+    "demo-asset": "node scripts/make-demo-asset.mjs",
+    "test": "node --test \"test/*.test.js\""
   },
   "peerDependencies": {
     "three": ">=0.160.0"

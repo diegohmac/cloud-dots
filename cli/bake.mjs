@@ -13,6 +13,8 @@
 //   --gamma <n>           luminance -> keep-probability curve (default 1.45)
 //   --floor <n>           minimum keep probability in dark areas (default 0.012)
 //   --seed <n>            RNG seed (default 1337)
+//   --float               write full precision float32 instead of quantized
+//                         (quantized is ~3x smaller and looks the same)
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -39,7 +41,8 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--gamma') args.gamma = +argv[++i]
   else if (a === '--floor') args.floor = +argv[++i]
   else if (a === '--seed') args.seed = +argv[++i]
-  else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 17).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(0) }
+  else if (a === '--float') args.float = true
+  else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 18).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(0) }
   else if (a.startsWith('-')) fail(`unknown option ${a}`)
   else args._.push(a)
 }
@@ -219,7 +222,10 @@ if (POISSON) {
 const count = kept.length / STRIDE
 console.log(`Kept ${count} points`)
 
-const encoded = encodeCloud({ count, stride: STRIDE, bbox, data: new Float32Array(kept) })
+const encoded = encodeCloud(
+  { count, stride: STRIDE, bbox, data: new Float32Array(kept) },
+  { quantize: !args.float }
+)
 fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true })
 fs.writeFileSync(OUT, Buffer.from(encoded))
-console.log(`Wrote ${OUT} (${(encoded.byteLength / 1e6).toFixed(1)} MB)`)
+console.log(`Wrote ${OUT} (${(encoded.byteLength / 1e6).toFixed(1)} MB, ${args.float ? 'float32' : 'quantized'})`)

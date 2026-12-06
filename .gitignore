@@ -3,4 +3,4 @@ dist
 .DS_Store
 
 # private scan data stays local
-example/public/ben.pfc
+example/public/ben*.pfc
